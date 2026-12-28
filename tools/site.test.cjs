@@ -7,6 +7,7 @@ const path = require('node:path');
 async function check(page, width) {
   await page.goto(process.env.SITE_URL || pathToFileURL(path.resolve(__dirname, '../docs/index.html')).href);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+  assert.equal(await page.locator(".brand").getAttribute("href"), "/alttp-tools/");
   const links = page.locator('a[href^="https:"]');
   assert.ok(await links.count() >= 8);
   assert.ok(await links.evaluateAll(nodes => nodes.every(a =>
