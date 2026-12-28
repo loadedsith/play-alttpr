@@ -17,37 +17,7 @@
 <meta property="og:image:alt" content="Play ALttPR for Apple silicon Macs. A gold cartridge bears a ruby play button.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://loadedsith.github.io/play-alttpr/share.png">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#092f33;color:#fff5d9;font:18px/1.5 system-ui,sans-serif}
-main{max-width:1130px;margin:auto;padding:0 6%}
-a{color:#9aefd0;text-underline-offset:4px}
-a:hover{color:white}
-a[target="_blank"] svg{width:.94em;height:.94em;vertical-align:-.09em}
-header{display:flex;justify-content:space-between;align-items:center;padding:28px 0;font-size:15px;font-weight:650}
-header a,footer a{white-space:nowrap}
-@media(max-width:370px){header{font-size:13px}}
-header span,small{color:#9aefd0}
-section{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:4%;padding:56px 0 80px}
-figure{margin:0;position:relative;isolation:isolate}
-figure:before{content:"";position:absolute;inset:-22%;background:repeating-radial-gradient(circle,#36766b 0 1px,transparent 2px 24px);mask-image:radial-gradient(circle,black 40%,transparent 70%);z-index:-1}
-img{display:block;width:100%}
-h1{font-size:clamp(52px,7.1vw,86px);letter-spacing:-.045em;line-height:1;margin:15px 0 25px}
-b{color:#ffcf57}
-p{max-width:43ch;color:#dbebe6}
-small{font:700 14px ui-monospace,monospace;letter-spacing:.09em}
-.cta{display:inline-block;margin-top:12px;background:#ffcf57;color:#092f33;padding:14px 23px;border-radius:12px;text-decoration:none;font-weight:750;box-shadow:0 4px #bd7824}
-.cta:hover{background:#ffe089;color:#092f33}
-article{border-top:1px solid #42716c;padding:24px 0}
-h2{letter-spacing:-.04em;margin:0 0 14px}
-li{padding:5px 0}
-li::marker{color:#ffcf57;font-weight:bold}
-code{font-size:.88em;overflow-wrap:anywhere;color:#9aefd0}
-pre{white-space:pre-wrap;background:#041f23;padding:16px;border-radius:8px;margin:8px 0}
-button{color:#092f33;background:#9aefd0;border:0;padding:8px 12px;border-radius:6px;font-weight:bold;cursor:pointer}
-footer{padding:24px 0 48px;color:#b8d4cd;font-size:15px;border-top:1px solid #42716c}
-@media(max-width:760px){section{display:flex;flex-direction:column-reverse;align-items:start;padding:8px 0 48px;gap:24px}figure{width:45%;align-self:center}body{font-size:16px}ol{padding-left:20px}header{padding:20px 0}}
-</style>
+<link rel="stylesheet" href="tools.css">
 </head>
 <body>
 <span id="new-tab" hidden>Opens in a new tab</span>
@@ -56,39 +26,65 @@ footer{padding:24px 0 48px;color:#b8d4cd;font-size:15px;border-top:1px solid #42
     <path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M14 3h7v7M21 3 10 14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
 </svg>
+
+<header><div class="wrap bar">
+ <a class="brand" href="./"><svg viewBox="0 0 14 18" aria-hidden="true"><path fill="#75ebc3" d="M4 0h6v2h2v2h2v10h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2z"/><path fill="#268674" d="M10 2v2H8v10h2V6h2v7h2v1h-2v2h-2v2H5v-2h3v-2H5V4h3V2z"/><path fill="#fff5db" d="M4 2h2v2H4v8H2V4h2z"/></svg><img src="tools.svg" alt="ALttP Tools"></a>
+ <nav aria-label="Tools"><a href="./" aria-current="page">Play ALttPR</a><a href="https://d4vlpxr5g6kqy.cloudfront.net/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Bomb Jump Atlas&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a></nav>
+ <a class="repo" href="https://github.com/loadedsith/play-alttpr" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">GitHub&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a>
+</div></header>
 <main>
-<header><span>macOS · Apple silicon</span><a href="https://github.com/loadedsith/play-alttpr" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">View on GitHub&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a></header>
-<section>
-<div>
-<small>DRAG &amp; DROP LAUNCHER</small>
-<h1>Play <b>ALttPR</b></h1>
-<p>Drop a patched A Link to the Past Randomizer file onto Play ALttPR. RetroArch starts the game and Hutch’s tracker opens alongside it.</p>
-<a class="cta" href="https://github.com/loadedsith/play-alttpr/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Download the ZIP&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a>
-</div>
-<figure><img src="icon.svg" alt="Gold game cartridge with a ruby play button"></figure>
-</section>
-<article>
-<h2>Install on your Mac</h2>
-<ol>
+ <section class="hero">
+  <div class="art"><img src="light.webp" alt="" id="map" fetchpriority="high"></div>
+  <div class="wrap intro">
+   <div class="label"><img src="icon.svg" alt=""> Mac launcher · Apple silicon</div>
+   <h1>Play <em>ALttPR</em></h1>
+   <p>Drop a patched A Link to the Past Randomizer file onto Play ALttPR. RetroArch starts the game and Hutch’s tracker opens alongside it.</p>
+   <div class="actions"><a class="cta" href="https://github.com/loadedsith/play-alttpr/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Download ZIP&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a><a href="#install">How to install ↓</a></div>
+   <div class="world" role="group" aria-label="Map illustration" hidden>
+   <button aria-pressed="true" data-world="light"><span aria-hidden="true">☀</span> Light World</button>
+   <button aria-pressed="false" data-world="dark"><span aria-hidden="true">☾</span> Dark World</button>
+   </div>
+  </div>
+ </section>
+ <div class="wrap guide">
+ <section class="row" id="install"><div><div class="label">01 &nbsp; / &nbsp; Setup</div><h2>Install on your Mac</h2></div><div><ol>
 <li>Save the ZIP in Downloads and unzip it.</li>
 <li>Open Terminal and run this command.
-<pre><code id="cmd">/bin/zsh ~/Downloads/play-alttpr-main/install.command</code></pre>
-<button hidden id="copy" aria-live="polite">Copy command</button></li>
+<div class="terminal"><code id="cmd">/bin/zsh ~/Downloads/play-alttpr-main/install.command</code>
+<button hidden id="copy" aria-live="polite">Copy command</button></div></li>
 <li>In Finder, press <strong>Shift-Command-G</strong> and enter <code>~/Applications/ALttPR</code>. Drag <strong>Play ALttPR</strong> to the Dock.</li>
 </ol>
 The installer downloads RetroArch, bsnes-mercury Balanced, and Hutch’s tracker with SNI. It checks each download before installation.
-</article>
-<article>
-<h2>Play your first seed</h2>
-<ol>
-<li>Open <strong>Play ALttPR</strong> and choose <strong>Generate Seed</strong>. Use your own <a href="https://alttpr.com/en/start" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Japanese v1.0 ROM&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a> (CRC32 <code>3322EFFC</code>). Save the patched file and copy the seed link.</li>
+</div></section>
+ <section class="row"><div><div class="label">02 &nbsp; / &nbsp; Game start</div><h2>Play your first seed</h2></div><div><ol>
+<li>Open <strong>Play ALttPR</strong> and choose <strong>Generate Seed</strong>. Use your own <a href="https://alttpr.com/en/start" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Japanese v1.0&nbsp;ROM&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a> (CRC32 <code>3322EFFC</code>). Save the patched file and copy the seed link.</li>
 <li>Quit RetroArch and Hutch’s tracker if either is open. Drop your patched <code>.sfc</code> or <code>.smc</code> file onto Play ALttPR.</li>
 <li>Paste the link into <strong>Seed Link</strong> in Hutch’s tracker. Click <strong>Read</strong>, then <strong>Launch Both</strong> to open the item tracker and map.</li>
 </ol>
 <strong>Use a trusted network.</strong> RetroArch listens on UDP port 55355 on all network interfaces. Quit both apps when you finish.
-</article>
-<footer>Independent fan project · <a href="https://github.com/loadedsith/play-alttpr#troubleshooting" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Troubleshooting&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a> · <a href="https://github.com/loadedsith/play-alttpr/issues" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Report a problem&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a></footer>
-</main>
+</div></section>
+ <section class="feature">
+ <div class="player"><video muted controls playsinline preload="none" poster="hammer.webp" aria-label="Silent Hammerjump demonstration in the Palace of Darkness" src="https://d4vlpxr5g6kqy.cloudfront.net/media/Z7hywfSTY40.mp4"></video>
+ <div class="controls" hidden><button type="button">Play</button><input type="range" min="0" step=".05" value="0" disabled aria-label="Jump time in seconds"><select aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></div>
+ <p hidden id="fallback">Clip unavailable. Open the atlas to watch Hammerjump.</p></div>
+ <div><div class="label">Field guide &nbsp; / &nbsp; Dark World</div><h2>Bomb Jump Atlas</h2>
+ <p>In the Palace of Darkness, the Hammerjump saves a small key. Watch where Link places the bomb and where he lands.</p>
+ <p>Find more jumps by room, item, or map. Slow down a clip to study the timing.</p>
+ <a class="cta" href="https://d4vlpxr5g6kqy.cloudfront.net/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Open the atlas&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a> <a href="https://youtu.be/ZUXbQ23Pxyg?t=613" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Original tutorial&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a></div>
+ </section>
+ <footer>ALttP Tools · Independent fan project · <a href="https://github.com/loadedsith/play-alttpr#troubleshooting" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Troubleshooting&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a> · <a href="https://github.com/loadedsith/play-alttpr/issues" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Report a problem&nbsp;<svg aria-hidden="true"><use href="#external-link"/></svg></a></footer>
+</div></main>
+
+<script>
+const worlds = document.querySelector('.world');
+worlds.hidden = false;
+for (const button of worlds.children) {
+ button.onclick = () => {
+   document.querySelector('#map').src = button.dataset.world + '.webp';
+   for (const option of worlds.children) option.setAttribute('aria-pressed', option === button);
+ };
+}
+</script>
 <script>
 const copy = document.querySelector('#copy');
 if (navigator.clipboard) {
@@ -98,10 +94,10 @@ if (navigator.clipboard) {
       await navigator.clipboard.writeText(document.querySelector('#cmd').textContent);
       copy.textContent = 'Copied';
     } catch {
-      copy.textContent = 'Select the command and press Command-C';
+      copy.textContent = 'Copy manually';
     }
   };
 }
 </script>
-</body>
+<script src="player.js"></script></body>
 </html>
