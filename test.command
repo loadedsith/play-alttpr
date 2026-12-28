@@ -28,5 +28,8 @@ grep -Fxq "$dest/Hutch-ALTTPR Tracker.app" "$HOME/events"
 grep -Fxq "$dest/bsnes_mercury_balanced_libretro.dylib" "$HOME/events"
 grep -Fxq -- "--disable-background-timer-throttling" "$HOME/events"
 grep -Fxq -- "--disable-backgrounding-occluded-windows" "$HOME/events"
-osacompile -o "$tmp/Play ALttPR.app" play.applescript
+./build.command "$tmp/Play ALttPR.app"
+cmp Play.icns "$tmp/Play ALttPR.app/Contents/Resources/Play.icns"
+test "$(plutil -extract CFBundleIconFile raw "$tmp/Play ALttPR.app/Contents/Info.plist")" = Play.icns
+codesign --verify --strict "$tmp/Play ALttPR.app"
 echo "Launcher checks passed."

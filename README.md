@@ -1,3 +1,5 @@
+[![Play ALttPR for Apple silicon Macs. One drop starts RetroArch and Hutch’s tracker.](docs/share.png)](https://loadedsith.github.io/play-alttpr/)
+
 # Play ALttPR
 
 Play **A Link to the Past Randomizer** on an Apple silicon Mac. Drop a patched game file onto **Play ALttPR** to start RetroArch and Hutch’s tracker together.

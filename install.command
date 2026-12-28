@@ -35,7 +35,7 @@ add_app() {
   ditto "$mount/$1" "$stage/$1"
   hdiutil detach "$mount"
 }
-osacompile -o "$stage/Play ALttPR.app" play.applescript
+/bin/zsh ./build.command "$stage/Play ALttPR.app"
 install -m 644 launch session.cfg "$stage/"
 add_app RetroArch.app \
   https://buildbot.libretro.com/stable/1.22.2/apple/osx/universal/RetroArch_Metal.dmg \

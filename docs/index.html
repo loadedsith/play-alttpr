@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play ALttPR · A Link to the Past Randomizer for Mac</title>
+<meta name="description" content="Drop a patched seed onto Play ALttPR to start RetroArch and Hutch’s tracker together on an Apple silicon Mac.">
+<link rel="canonical" href="https://loadedsith.github.io/play-alttpr/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loadedsith.github.io/play-alttpr/">
+<meta property="og:title" content="Play ALttPR · A Link to the Past Randomizer for Mac">
+<meta property="og:description" content="One installer sets up RetroArch, bsnes-mercury, and Hutch’s tracker on Apple silicon. Bring your own ROM.">
+<meta property="og:image" content="https://loadedsith.github.io/play-alttpr/share.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Play ALttPR for Apple silicon Macs. A gold cartridge bears a ruby play button.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loadedsith.github.io/play-alttpr/share.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#092f33;color:#fff5d9;font:18px/1.5 system-ui,sans-serif}
+main{max-width:1130px;margin:auto;padding:0 6%}
+a{color:#9aefd0;text-underline-offset:4px}
+a:hover{color:white}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 0;font-size:15px;font-weight:650}
+header span,small{color:#9aefd0}
+section{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:4%;padding:56px 0 80px}
+figure{margin:0;position:relative;isolation:isolate}
+figure:before{content:"";position:absolute;inset:-22%;background:repeating-radial-gradient(circle,#36766b 0 1px,transparent 2px 24px);mask-image:radial-gradient(circle,black 40%,transparent 70%);z-index:-1}
+img{display:block;width:100%}
+h1{font-size:clamp(52px,7.1vw,86px);letter-spacing:-.045em;line-height:1;margin:15px 0 25px}
+b{color:#ffcf57}
+p{max-width:43ch;color:#dbebe6}
+small{font:700 14px ui-monospace,monospace;letter-spacing:.09em}
+.cta{display:inline-block;margin-top:12px;background:#ffcf57;color:#092f33;padding:14px 23px;border-radius:12px;text-decoration:none;font-weight:750;box-shadow:0 4px #bd7824}
+.cta:hover{background:#ffe089;color:#092f33}
+article{border-top:1px solid #42716c;padding:24px 0}
+h2{letter-spacing:-.04em;margin:0 0 14px}
+li{padding:5px 0}
+li::marker{color:#ffcf57;font-weight:bold}
+code{font-size:.88em;overflow-wrap:anywhere;color:#9aefd0}
+pre{white-space:pre-wrap;background:#041f23;padding:16px;border-radius:8px;margin:8px 0}
+button{color:#092f33;background:#9aefd0;border:0;padding:8px 12px;border-radius:6px;font-weight:bold;cursor:pointer}
+footer{padding:24px 0 48px;color:#b8d4cd;font-size:15px;border-top:1px solid #42716c}
+@media(max-width:760px){section{display:flex;flex-direction:column-reverse;align-items:start;padding:8px 0 48px;gap:24px}figure{width:45%;align-self:center}body{font-size:16px}ol{padding-left:20px}header{padding:20px 0}}
+</style>
+</head>
+<body>
+<main>
+<header><span>macOS · Apple silicon</span><a href="https://github.com/loadedsith/play-alttpr">View on GitHub ↗</a></header>
+<section>
+<div>
+<small>DRAG &amp; DROP LAUNCHER</small>
+<h1>Play <b>ALttPR</b></h1>
+<p>Drop a patched A Link to the Past Randomizer file onto Play ALttPR. RetroArch starts the game and Hutch’s tracker opens alongside it.</p>
+<a class="cta" href="https://github.com/loadedsith/play-alttpr/archive/refs/heads/main.zip">Download the ZIP ↓</a>
+</div>
+<figure><img src="icon.svg" alt="Gold game cartridge with a ruby play button"></figure>
+</section>
+<article>
+<h2>Install on your Mac</h2>
+<ol>
+<li>Save the ZIP in Downloads and unzip it.</li>
+<li>Open Terminal and run this command.
+<pre><code id="cmd">/bin/zsh ~/Downloads/play-alttpr-main/install.command</code></pre>
+<button hidden id="copy" aria-live="polite">Copy command</button></li>
+<li>In Finder, press <strong>Shift-Command-G</strong> and enter <code>~/Applications/ALttPR</code>. Drag <strong>Play ALttPR</strong> to the Dock.</li>
+</ol>
+The installer downloads RetroArch, bsnes-mercury Balanced, and Hutch’s tracker with SNI. It checks each download before installation.
+</article>
+<article>
+<h2>Play your first seed</h2>
+<ol>
+<li>Open <strong>Play ALttPR</strong> and choose <strong>Generate Seed</strong>. Use your own <a href="https://alttpr.com/en/start">Japanese v1.0 ROM</a>. Save the patched file and copy the seed link.</li>
+<li>Quit RetroArch and Hutch’s tracker if either is open. Drop your patched <code>.sfc</code> or <code>.smc</code> file onto Play ALttPR.</li>
+<li>Paste the link into <strong>Seed Link</strong> in Hutch’s tracker. Click <strong>Read</strong>, then <strong>Launch Both</strong> to open the item tracker and map.</li>
+</ol>
+<strong>Use a trusted network.</strong> RetroArch listens on UDP port 55355 on all network interfaces. Quit both apps when you finish.
+</article>
+<footer>Independent fan project · <a href="https://github.com/loadedsith/play-alttpr#troubleshooting">Troubleshooting</a> · <a href="https://github.com/loadedsith/play-alttpr/issues">Report a problem</a></footer>
+</main>
+<script>
+const copy = document.querySelector('#copy');
+if (navigator.clipboard) {
+  copy.hidden = false;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector('#cmd').textContent);
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Select the command and press Command-C';
+    }
+  };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+ <linearGradient id="jade" x2="0" y2="1"><stop stop-color="#178679"/><stop offset="1" stop-color="#063539"/></linearGradient>
+ <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff4a4"/><stop offset=".62" stop-color="#ffd256"/><stop offset="1" stop-color="#ec922a"/></linearGradient>
+ <path id="shell" d="M62 56H194V65H203V170H190V196H66V170H53V65H62Z"/>
+ <path id="star" d="M0-15L4-4 15 0 4 4 0 15-4 4-15 0-4-4Z"/>
+</defs>
+<rect x="17" y="19" width="222" height="222" rx="51" fill="#04292d"/>
+<rect x="17" y="16" width="222" height="221" rx="51" fill="url(#jade)"/>
+<rect x="19" y="18" width="218" height="217" rx="49" fill="none" stroke="#adffdb" stroke-opacity=".3" stroke-width="2"/>
+<g stroke-linejoin="round" stroke="#152d30" stroke-width="7">
+<use href="#shell" y="10" fill="#945021"/>
+<use href="#shell" fill="url(#gold)"/>
+</g>
+<path fill="#fff9c9" d="M64 60H191V66H64ZM57 69H64V163H57Z"/>
+<path fill="#99571e" d="M84 55H172V74H84ZM80 184H176V197H80Z"/>
+<path stroke="#e7992c" stroke-width="4" d="M90 56V70M100 56V70M110 56V70M120 56V70M130 56V70M140 56V70M150 56V70M160 56V70"/>
+<path stroke="#ffe880" stroke-width="5" d="M89 189V196M100 189V196M111 189V196M122 189V196M133 189V196M144 189V196M155 189V196M166 189V196"/>
+<rect x="74" y="81" width="108" height="93" rx="12" fill="#fff5ac"/>
+<rect x="74" y="78" width="108" height="92" rx="12" fill="#143338"/>
+<rect x="80" y="85" width="96" height="79" rx="7" fill="#185454"/>
+<path d="M104 96Q104 89 112 93L160 120Q167 125 160 131L112 158Q104 162 104 154Z" fill="#820e33" stroke="#102c33" stroke-width="6"/>
+<path d="M105 94L162 125 105 155Z" fill="#ff5353" stroke="#ffafa0" stroke-linejoin="round" stroke-width="3"/>
+<path d="M105 155L118 129 162 125Z" fill="#cf2247"/><path d="M105 94L118 129 105 155Z" fill="#ff8261"/>
+<path d="M110 103L127 112" stroke="#ffebc8" stroke-width="4" stroke-linecap="round"/>
+<g fill="#b9ffe1"><use href="#star" x="48" y="52"/><use href="#star" x="207" y="187"/><use href="#star" transform="translate(189 39) scale(.55)"/><use href="#star" transform="translate(53 197) scale(.5)"/></g>
+</svg>
