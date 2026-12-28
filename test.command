@@ -18,7 +18,8 @@ chmod +x "$tmp/bin/open"
 export PATH="$tmp/bin:$PATH"
 rom="$HOME/Test Seed.SFC"
 touch "$rom" "$HOME/no.txt"
-if /bin/zsh launch "$HOME/no.txt"; then exit 1; fi
+if /bin/zsh launch "$HOME/no.txt" 2>"$tmp/error"; then exit 1; fi
+grep -Fq ".sfc or .smc" "$tmp/error"
 test ! -e "$HOME/events"
 /bin/zsh launch "$rom"
 grep -Fxq "$rom" "$HOME/events"
@@ -28,4 +29,4 @@ grep -Fxq "$dest/bsnes_mercury_balanced_libretro.dylib" "$HOME/events"
 grep -Fxq -- "--disable-background-timer-throttling" "$HOME/events"
 grep -Fxq -- "--disable-backgrounding-occluded-windows" "$HOME/events"
 osacompile -o "$tmp/Play ALttPR.app" play.applescript
-echo "Checks passed."
+echo "Launcher checks passed."

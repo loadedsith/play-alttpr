@@ -1,31 +1,39 @@
 # Play ALttPR
 
-Drag a randomized A Link to the Past seed onto **Play ALttPR** to start RetroArch and Hutch’s tracker together. Open the app without a file to generate a seed or choose one from Downloads.
+Play **A Link to the Past Randomizer** on an Apple silicon Mac. Drop a patched game file onto **Play ALttPR** to start RetroArch and Hutch’s tracker together.
 
-## Install on Apple silicon
+## Install
 
-[Download the launcher ZIP](https://github.com/loadedsith/play-alttpr/archive/refs/heads/main.zip), unzip it, then run this in Terminal if you used the default Downloads folder.
+1. [Download the ZIP](https://github.com/loadedsith/play-alttpr/archive/refs/heads/main.zip) to your Downloads folder and unzip it.
+2. Open Terminal and run this command.
 
-```sh
-/bin/zsh ~/Downloads/play-alttpr-main/install.command
-```
+   ```sh
+   /bin/zsh ~/Downloads/play-alttpr-main/install.command
+   ```
 
-The installer uses macOS tools and needs no administrator password. It builds the launcher locally and downloads [RetroArch 1.22.2 Metal](https://www.retroarch.com/), [Hutch’s tracker 1.1.22.1 with SNI](https://github.com/hutchch/ALTTPR-Tracker/releases/tag/v1.1.22.1) and [bsnes-mercury Balanced](https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/). It checks SHA-256 hashes before installation. This project includes no games or third-party binaries.
+3. In Finder, press **Shift-Command-G** and enter `~/Applications/ALttPR`. Drag **Play ALttPR** to the Dock for quick access.
 
-Open **Finder → Go → Go to Folder**, enter `~/Applications/ALttPR`, then drag **Play ALttPR** to your Dock.
+The installer builds the launcher on your Mac. It downloads [RetroArch 1.22.2 Metal](https://www.retroarch.com/), [bsnes-mercury Balanced](https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/), and [Hutch’s tracker 1.1.22.1 with SNI](https://github.com/hutchch/ALTTPR-Tracker/releases/tag/v1.1.22.1). It verifies each download with SHA-256. You don’t need an administrator password. The ZIP includes no ROMs or third-party binaries.
 
-## Play
+## Play a seed
 
-1. Choose **Generate Seed** to open [ALttPR](https://alttpr.com/en/randomizer). Supply your own [Japanese v1.0 ROM](https://alttpr.com/en/start) there. Save the patched file and copy the seed link.
-2. Quit any open RetroArch and Hutch instances. Drop the patched `.sfc` or `.smc` onto **Play ALttPR**. Allow a few seconds for the tracker to connect.
-3. Paste the link into Hutch’s **Seed Link** field and click **Read**. Open the item tracker and map. Check event rules before using auto-tracking in a race.
+**Use a trusted network.** SNI listens only on your Mac. RetroArch accepts commands on UDP port 55355 on all network interfaces. Quit RetroArch and Hutch’s tracker when you finish.
 
-Use a trusted network. The launcher directs SNI to localhost. RetroArch listens for commands on UDP port 55355 on all interfaces. Quit both apps after playing.
+1. **Generate a seed.** Skip this step if you have a patched file and its seed link. Open **Play ALttPR** and choose **Generate Seed**. On the [randomizer site](https://alttpr.com/en/randomizer), select your own [Japanese v1.0 ROM](https://alttpr.com/en/start). Save the patched file and copy the seed link.
+2. **Start the game.** Quit RetroArch and Hutch’s tracker if either is open. Drag the patched `.sfc` or `.smc` file onto **Play ALttPR**, or open the app and choose **Play Seed**.
+3. **Set up tracking.** Paste the link into **Seed Link** in Hutch’s tracker. Click **Read**, then **Launch Both**. Wait for the item tracker and map to show **Connected**.
+
+Before a race, check whether the rules allow auto-tracking.
 
 ## Troubleshooting
 
-- **Folder already exists.** The installer leaves existing files alone. To reinstall, quit both apps and move the old ALttPR folder aside first. Keep it until you verify your saves and settings.
-- **Checksum mismatch.** Libretro publishes the core at a rolling nightly URL. Check for an updated installer or report the error in [Issues](https://github.com/loadedsith/play-alttpr/issues).
-- **Remove the launcher and bundled tools.** Move `~/Applications/ALttPR` to the Trash. RetroArch keeps saves separately under `~/Documents/RetroArch/saves` by default.
+- **The folder already exists.** The installer won’t overwrite `~/Applications/ALttPR`. To reinstall, quit both apps and move that folder to a backup location. Keep it until you’ve checked your saves and settings.
+- **A checksum doesn’t match.** Libretro can replace the nightly core at the same address. Download the latest ZIP and try again. If verification still fails, [report the error](https://github.com/loadedsith/play-alttpr/issues).
 
-Run `./test.command` from the source folder to check launcher compilation, file handling and overwrite protection without starting a game.
+## Uninstall
+
+Quit both apps and move `~/Applications/ALttPR` to the Trash. RetroArch stores saves separately in `~/Documents/RetroArch/saves` by default.
+
+## Test the launcher
+
+Run `./test.command` from the source folder. It compiles the launcher and checks file handling, background tracking options, and overwrite protection without starting a game.
