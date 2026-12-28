@@ -15,13 +15,13 @@ Play **A Link to the Past Randomizer** on an Apple silicon Mac. Drop a patched g
 
 3. In Finder, press **Shift-Command-G** and enter `~/Applications/ALttPR`. Drag **Play ALttPR** to the Dock for quick access.
 
-The installer builds the launcher on your Mac. It downloads [RetroArch 1.22.2 Metal](https://www.retroarch.com/), [bsnes-mercury Balanced](https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/), and [Hutch’s tracker 1.1.22.1 with SNI](https://github.com/hutchch/ALTTPR-Tracker/releases/tag/v1.1.22.1). It verifies each download with SHA-256. You don’t need an administrator password. The ZIP includes no ROMs or third-party binaries.
+The installer builds the launcher on your Mac. It downloads [RetroArch 1.22.2 Metal](https://www.retroarch.com/), [bsnes-mercury Balanced](https://buildbot.libretro.com/nightly/apple/osx/arm64/latest/), and [Hutch’s tracker 1.1.22.1 with SNI](https://github.com/hutchch/ALTTPR-Tracker/releases/tag/v1.1.22.1). It verifies each download with SHA-256. You don’t need an administrator password. The ZIP includes no game files or third-party binaries.
 
 ## Play a seed
 
 **Use a trusted network.** SNI listens only on your Mac. RetroArch accepts commands on UDP port 55355 on all network interfaces. Quit RetroArch and Hutch’s tracker when you finish.
 
-1. **Generate a seed.** Skip this step if you have a patched file and its seed link. Open **Play ALttPR** and choose **Generate Seed**. On the [randomizer site](https://alttpr.com/en/randomizer), select your own [Japanese v1.0 ROM](https://alttpr.com/en/start). Save the patched file and copy the seed link.
+1. **Generate a seed.** Skip this step if you have a patched file and its seed link. Open **Play ALttPR** and choose **Generate Seed**. On the [randomizer site](https://alttpr.com/en/randomizer), select your own [Japanese v1.0 ROM](https://alttpr.com/en/start) (CRC32 `3322EFFC`). Save the patched file and copy the seed link.
 2. **Start the game.** Quit RetroArch and Hutch’s tracker if either is open. Drag the patched `.sfc` or `.smc` file onto **Play ALttPR**, or open the app and choose **Play Seed**.
 3. **Set up tracking.** Paste the link into **Seed Link** in Hutch’s tracker. Click **Read**, then **Launch Both**. Wait for the item tracker and map to show **Connected**.
 
