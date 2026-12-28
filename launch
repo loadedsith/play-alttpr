@@ -1,0 +1,10 @@
+#!/bin/zsh
+set -eu
+cd "$HOME/Applications/ALttPR"
+rom=${1:-}
+if [[ -z "$rom" ]]; then
+  rom=$(osascript -e 'POSIX path of (choose file with prompt "Choose a patched ALttPR seed (.sfc or .smc)" default location (path to downloads folder) of type {"sfc", "smc"})') || exit 0
+fi
+[[ -f "$rom" && ( "${rom:e:l}" == sfc || "${rom:e:l}" == smc ) ]] || exit 1
+open --env SNI_GRPC_LISTEN_HOST=127.0.0.1 --env SNI_USB2SNES_LISTEN_ADDRS=127.0.0.1:23074 --env SNI_RETROARCH_HOSTS=127.0.0.1:55355 --env SNI_FXPAKPRO_DISABLE=1 --env SNI_EMUNW_DISABLE=1 "$PWD/Hutch-ALTTPR Tracker.app"
+open -a "$PWD/RetroArch.app" --args --appendconfig "$PWD/session.cfg" -L "$PWD/bsnes_mercury_balanced_libretro.dylib" "$rom"

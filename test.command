@@ -1,0 +1,29 @@
+#!/bin/zsh
+set -eu
+cd "${0:A:h}"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+export HOME="$tmp/Home With Spaces"
+dest="$HOME/Applications/ALttPR"
+mkdir -p "$dest" "$tmp/bin"
+echo keep > "$dest/sentinel"
+if ./install.command > "$tmp/log" 2>&1; then exit 1; fi
+grep -q "already exists" "$tmp/log"
+test "$(cat "$dest/sentinel")" = keep
+cat > "$tmp/bin/open" <<'MOCK'
+#!/bin/zsh
+print -l -- "$@" >> "$HOME/events"
+MOCK
+chmod +x "$tmp/bin/open"
+export PATH="$tmp/bin:$PATH"
+rom="$HOME/Test Seed.SFC"
+touch "$rom" "$HOME/no.txt"
+if /bin/zsh launch "$HOME/no.txt"; then exit 1; fi
+test ! -e "$HOME/events"
+/bin/zsh launch "$rom"
+grep -Fxq "$rom" "$HOME/events"
+grep -Fxq "$dest/session.cfg" "$HOME/events"
+grep -Fxq "$dest/Hutch-ALTTPR Tracker.app" "$HOME/events"
+grep -Fxq "$dest/bsnes_mercury_balanced_libretro.dylib" "$HOME/events"
+osacompile -o "$tmp/Play ALttPR.app" play.applescript
+echo "Checks passed."

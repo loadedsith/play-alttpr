@@ -1,0 +1,8 @@
+.DS_Store
+*.app/
+*.dmg
+*.dylib
+*.zip
+*.[sS][fFmM][cC]
+*.srm
+*.state*
