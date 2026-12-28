@@ -25,5 +25,7 @@ grep -Fxq "$rom" "$HOME/events"
 grep -Fxq "$dest/session.cfg" "$HOME/events"
 grep -Fxq "$dest/Hutch-ALTTPR Tracker.app" "$HOME/events"
 grep -Fxq "$dest/bsnes_mercury_balanced_libretro.dylib" "$HOME/events"
+grep -Fxq -- "--disable-background-timer-throttling" "$HOME/events"
+grep -Fxq -- "--disable-backgrounding-occluded-windows" "$HOME/events"
 osacompile -o "$tmp/Play ALttPR.app" play.applescript
 echo "Checks passed."
